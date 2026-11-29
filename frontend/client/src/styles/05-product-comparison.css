@@ -1,0 +1,286 @@
+﻿/* ==============================
+   CONFRONTO PRODOTTI - VESIO
+   ============================== */
+
+.compare-category-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Filtro categoria */
+.compare-category-filter select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    font: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.compare-category-filter select:hover {
+    border-color: var(--primary-color);
+}
+
+.compare-category-filter select:focus-visible {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--primary-color) 16%, transparent);
+}
+
+/* Lista prodotti */
+.compare-selection-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 360px;
+    overflow-y: auto;
+
+    padding: 2px 4px 4px 2px;
+    margin-bottom: 22px;
+}
+
+/* Messaggio lista vuota */
+.compare-selection-list .subcopy {
+    margin: 0;
+    padding: 24px 18px;
+
+    border: 1px dashed var(--border-color);
+    border-radius: 14px;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Singola scheda prodotto */
+.compare-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 15px 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover */
+.compare-option:hover {
+    border-color: var(--primary-color);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+}
+
+/* Checkbox */
+.compare-option input[type="checkbox"] {
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+    margin: 0;
+
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Nome e dettagli */
+.compare-option > span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+    flex: 1;
+}
+
+.compare-option strong {
+    overflow-wrap: anywhere;
+
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.compare-option small {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Focus da tastiera */
+.compare-option:has(input:focus-visible) {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Pulsanti */
+.button-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 4px;
+}
+
+.button-row button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 46px;
+    padding: 0 20px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+/* Pulsante principale */
+.button-row button.primary {
+    background: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+.button-row button.primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px
+        color-mix(in srgb, var(--primary-color) 22%, transparent);
+}
+
+.button-row button.primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Pulsante secondario */
+.button-row button.secondary {
+    background: var(--surface);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.button-row button.secondary:hover {
+    border-color: var(--primary-color);
+    background: var(--surface-hover);
+}
+
+.button-row button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* Freccia del pulsante */
+#compareSelectedButton span {
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+#compareSelectedButton:hover:not(:disabled) span {
+    transform: translateX(3px);
+}
+
+/* Scrollbar della lista */
+.compare-selection-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.compare-selection-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.compare-selection-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+.compare-selection-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Layout mobile */
+@media (max-width: 600px) {
+    .compare-selection-list {
+        max-height: 300px;
+    }
+
+    .compare-option {
+        padding: 13px;
+        gap: 11px;
+    }
+
+    .button-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button-row button {
+        width: 100%;
+    }
+}
+
+/* Rispetto delle preferenze di movimento */
+@media (prefers-reduced-motion: reduce) {
+    .compare-option,
+    .compare-category-filter select,
+    .button-row button,
+    #compareSelectedButton span {
+        transition: none;
+    }
+
+    .compare-option:hover,
+    .button-row button:hover {
+        transform: none;
+    }
+}
+
